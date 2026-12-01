@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#dc0a2d">
+  <title>Quem é esse Pokémon?</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Quem é esse Pokémon? início">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>POKÉ<span class="brand-highlight">QUIZ</span></span>
+      </a>
+      <div class="scoreboard" aria-label="Placar">
+        <div class="score-item">
+          <span class="score-label">Acertos</span>
+          <strong id="correct-count">0</strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Sequência</span>
+          <strong id="streak-count">0</strong>
+        </div>
+        <div class="score-item">
+          <span class="score-label">Recorde</span>
+          <strong id="best-count">0</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="game" aria-labelledby="game-title">
+      <div class="intro">
+        <p class="eyebrow">DESAFIO POKÉDEX · 1ª GERAÇÃO</p>
+        <h1 id="game-title">Quem é esse Pokémon<span>?</span></h1>
+        <p class="subtitle">Observe a silhueta, use as dicas e complete sua Pokédex!</p>
+      </div>
+
+      <div class="pokemon-card">
+        <div class="card-topline">
+          <span class="card-label">POKÉMON SELVAGEM</span>
+          <span class="pokeball-icon" aria-hidden="true"></span>
+        </div>
+        <div class="image-stage" id="image-stage" aria-live="polite">
+          <div class="loading" id="loading" role="status">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Carregando Pokémon...</span>
+          </div>
+          <img id="pokemon-image" alt="Silhueta de um Pokémon" draggable="false" hidden>
+          <div class="image-error" id="image-error" hidden>
+            <span aria-hidden="true">!</span>
+            <p>Não foi possível carregar o Pokémon.</p>
+            <button class="text-button" id="retry-button" type="button">Tentar novamente</button>
+          </div>
+        </div>
+        <div class="pokemon-details" id="pokemon-details" hidden>
+          <div>
+            <p class="pokemon-number" id="pokemon-number"></p>
+            <h2 id="pokemon-name"></h2>
+          </div>
+          <div class="type-list" id="type-list" aria-label="Tipos do Pokémon"></div>
+        </div>
+        <div class="card-bottomline"><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="game-panel">
+        <p class="question" id="question">Qual é o seu palpite?</p>
+        <form class="guess-form" id="guess-form">
+          <label class="sr-only" for="guess-input">Digite o nome do Pokémon</label>
+          <div class="autocomplete">
+            <input id="guess-input" type="text" placeholder="Digite o nome do Pokémon..." autocomplete="off"
+              role="combobox" aria-autocomplete="list" aria-expanded="false"
+              aria-controls="pokemon-suggestions" disabled>
+            <div class="suggestions-list" id="pokemon-suggestions" role="listbox"
+              aria-label="Sugestões de Pokémon" hidden></div>
+          </div>
+          <button class="primary-button" id="guess-button" type="submit" disabled>Chutar <span aria-hidden="true">→</span></button>
+        </form>
+
+        <p class="suggestion-status" id="suggestion-status" aria-live="polite" hidden></p>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <div class="hint-area">
+          <button class="hint-button" id="hint-button" type="button" disabled>
+            <span aria-hidden="true">✦</span> Pedir dica <span class="hint-remaining" id="hint-remaining">2</span>
+          </button>
+          <button class="skip-button" id="skip-button" type="button" disabled>Pular / Desistir</button>
+          <p class="hint-text" id="hint-text" aria-live="polite"></p>
+        </div>
+
+        <button class="next-button" id="next-button" type="button" hidden>
+          Próximo Pokémon <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>Dados e imagens fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">PokéAPI</a></footer>
+  </main>
+</body>
+</html>
